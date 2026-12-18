@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Schema-Aware Test Data Forge</title>
+<style>
+html,body{margin:0;padding:0;background:#0b0f17}
+*{box-sizing:border-box}
+.card{width:1200px;height:630px;position:relative;overflow:hidden;padding:56px 64px;color:#e6edf3;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+ background:radial-gradient(900px 500px at 100% 0%,#14304a 0%,transparent 60%),linear-gradient(160deg,#0d1320,#090c13)}
+.tag{font:600 14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#5eead4;letter-spacing:.14em;text-transform:uppercase}
+h1{margin:14px 0 14px;font-size:62px;line-height:1.05;letter-spacing:-.02em;font-weight:800}
+h1 span{color:#5eead4}
+p.d{margin:0;font-size:24px;line-height:1.4;color:#a8b3c2;max-width:960px}
+.pills{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap}
+.pill{font:600 15px ui-monospace,Menlo,Consolas,monospace;padding:6px 14px;border-radius:999px;background:#152033;border:1px solid #26364f;color:#9ec5ff}
+.grid{position:absolute;left:64px;right:64px;top:352px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.h{background:#101826;border:1px solid #1f2d44;border-left:3px solid #5eead4;border-radius:10px;padding:16px 20px}
+.h b{display:block;font-size:19px;margin-bottom:5px;color:#f1f5f9}
+.h i{font-style:normal;font-size:15.5px;line-height:1.4;color:#93a1b4}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;color:#7dd3fc;font-size:14.5px}
+.foot{position:absolute;left:64px;right:64px;bottom:30px;display:flex;justify-content:space-between;font:15px ui-monospace,Menlo,Consolas,monospace;color:#6b7a90}
+</style></head><body>
+<div class="card">
+ <div class="tag">Postgres · seed data · reproducible</div>
+ <h1>Schema-Aware <span>Test Data Forge</span></h1>
+ <p class="d">Introspects a PostgreSQL schema and generates realistic, referentially consistent seed data in dependency order, with PII-safe output.</p>
+ <div class="pills"><span class="pill">Python 3.12</span><span class="pill">FastAPI</span><span class="pill">psycopg 3</span><span class="pill">pytest</span><span class="pill">Next.js 14</span><span class="pill">React 18</span><span class="pill">TypeScript</span></div>
+ <div class="grid">
+  <div class="h"><b>Cycle-breaking FK order</b><i>SCC detection + Kahn's sort; cuts a nullable FK (NULL, then <code>UPDATE</code>) or defers it.</i></div>
+  <div class="h"><b>Deterministic by seed</b><i>Per-table RNG from seed + table name and a fixed <code>reference_date</code>: byte-identical output.</i></div>
+  <div class="h"><b>PII-safe by construction</b><i>Reserved <code>example.com</code> emails, <code>555-01xx</code> phones, optional <code>--mask-pii</code>.</i></div>
+  <div class="h"><b>HTTP API + 33 tests, no DB needed</b><i><code>/api/introspect</code> <code>/api/preview</code> <code>/api/export</code>; SQL or CSV with <code>\copy</code> loader.</i></div>
+ </div>
+ <div class="foot"><span>read-only introspection · never writes to a database</span><span>github.com/Prathamesh0923</span></div>
+</div>
+</body></html>

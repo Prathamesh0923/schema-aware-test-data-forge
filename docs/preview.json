@@ -1,0 +1,1 @@
+{"cmd":"sh -c '(cd backend && ./venv/bin/python -m forge serve --host 127.0.0.1 --port 8000) & cd frontend && ./node_modules/.bin/next start -p PORT -H 127.0.0.1'","path":"/","wait":30}
